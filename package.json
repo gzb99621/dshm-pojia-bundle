@@ -1,6 +1,6 @@
 {
   "name": "dshm-pojia-bundle",
-  "version": "6.5.0",
+  "version": "6.5.1",
   "description": "破甲模式 v6.5 preset bundle for DSHM (HarmonyOS PC, DSH core 0.2.2-rc.5+dshm.1)",
   "type": "module",
   "main": "index.js",
