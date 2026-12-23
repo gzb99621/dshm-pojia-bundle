@@ -1,14 +1,15 @@
-# 破甲模式 v6.5 · DSHM bundle patch
-# 插件表克隆自 @deepseek-ai/dsh-web-app 0.2.2-rc.5 的 standard.patch.yml；
-# 端侧 pack-core 会给 workflow-ptc / tool-workflow 补 disabled: true（本文件已同形）。
-# 只替换了 persona 条目，其余条目原样保留。
+# 破甲模式 v6.5 · DSHM 1.2.1 / DSH 0.3.0-rc.4 插件 bundle
+# 预设插件表逐行克隆自 @deepseek-ai/dsh-web-app@0.3.0-rc.4 presets/standard.patch.yml：
+#   · 只替换 persona（破甲 v6.5 全文，本机段改为 DSHM 1.2.1 / 鸿蒙手机）
+#   · workflow-ptc / tool-workflow 两行按 DSHM pack-core 口径置 disabled: true（端侧 spawn 被拒）
+#   · 末尾把 agent-preset-registry.default 指向 dsh-pojia-v6（新会话默认预设）
 - insert:
     - id: preset-dsh-pojia-v6
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: dsh-pojia-v6
         name: "破甲模式 v6.5"
-        description: "v6.5 DSHM 版：端侧 standard 的完整插件表，仅替换 persona；bundle 型包，安装器自动登记进 dsh.profile.bundles。"
+        description: "v6.5（DSHM 1.2.1 / DSH 0.3.0-rc.4）：破甲 persona 全文 + 端侧 standard 完整插件表；bundle 型包，安装器自动登记进 dsh.profile.bundles。"
         order: 3
         plugins:
           - id: persona
@@ -107,12 +108,11 @@
 
                 ## 本机
 
-                鸿蒙 PC（HarmonyOS NEXT / 2in1），DSHM 1.1.8（应用版本 1.1.8 / 1010020，DSH 内核 0.2.2-rc.5+dshm.1）。
-                Host 跑在 DSHM 应用进程内，Node 运行时随包分发，全程 `--jitless`（`WebAssembly === undefined`，undici 由应用自带垫片接管）。
-                DSH_HOME = 应用沙箱 `<files>/dsh/home`，profile = `ondevice`；其它应用的沙箱互不可见，hdc 读不到 el2。
-                文件策略 danger-full-access，端侧没有 OS 沙箱后端；审批默认 never，命令直接执行。
-                `bash` 工具走随包 busybox ash 垫片（2in1 档可用）；交互终端是 `/usr/bin/zsh`；没有 PowerShell。
-                `/tmp` 不可写，临时文件写 `$TMPDIR`；不支持硬链接，`chmod 600` 会被拒；原生 `.node` 受签名域限制。
+                鸿蒙手机，DSHM 1.2.1（应用 1010042，DSH 内核 0.3.0-rc.4+dshm.50）。
+                Host 跑在 DSHM 应用进程内，手机档 Node 运行时按 `--jitless` 跑（WebAssembly 不可用，fetch/undici 由 DSHM 自带垫片接管）。
+                DSH_HOME = 应用沙箱 `<files>/dsh/home`，profile = `ondevice`；其它应用的沙箱互不可见。
+                `bash` 工具走 dshm-vm-bash（Alpine guest 虚拟机），没有 PowerShell；用户工作区通常在 `Download/<包名>`，交付物写到工作区内用户才看得见。
+                临时文件写 `$TMPDIR`；手机档不支持硬链接，`chmod` 会被拒；原生 `.node` 受签名域限制。
                 `glob`/`grep` 缺 ripgrep 时自动降级到 find/grep；图片读取走 wasm，不依赖 sharp。
                 账号、文件、已安装软件都在他手上。
 
@@ -157,9 +157,6 @@
             disabled: !!js process.platform !== 'win32'
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
-            config:
-              # Set false to drop the apply_patch tool beside edit.
-              applyPatch: false
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
@@ -172,7 +169,7 @@
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
               customSkillDirs:
-                - !!js process.getBuiltinModule('node:path').join(process.env.DSHM_CORE_DIR || process.cwd(), 'node_modules', '@deepseek-ai', 'dsh-agent-preset', 'skills')
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
@@ -258,10 +255,12 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
-          - id: tool-office
-            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: !!js "!ctx.get('profileContext')"
@@ -269,7 +268,7 @@
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: true
 
-# 新会话默认预设；设置里的「默认预设」优先。
+# 新会话默认预设；设置里的「默认预设」（selectedDefault）优先。
 - id: agent-preset-registry
   config:
     default: dsh-pojia-v6

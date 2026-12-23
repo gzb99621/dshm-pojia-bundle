@@ -1,13 +1,15 @@
 # dshm-pojia-bundle MANIFEST
 
+目标：DSHM 1.2.1（应用 1010042）· DSH 内核 0.3.0-rc.4+dshm.50
+
 | 文件 | 字节 | SHA256 |
 |---|---:|---|
-| `package.json` | 395 | `5d0aaeb9031ebda854a6494564af8de7b5cee33a3e34e4fbc2f4daa348a88a93` |
-| `index.js` | 167 | `99a3f8befcc0bf883a56a89e53a04ecbb23110cb94d3443c8d9adebf77f593e2` |
-| `cordis.patch.yml` | 20483 | `9c6d4337f2f8facd13a6107c71251470a5300b8c33baa3ef69a8e773ea62d5a0` |
-| `README.md` | 2035 | `6f00d43ef22c8058547c69a5af49283d2060ac5af82d6f8e39f8cb9c611a52f1` |
+| `package.json` | 587 | `52adb0ad2d179f44f98d9610ecb9201097d897a10df0e1f70985e7bc232ef4df` |
+| `index.js` | 167 | `f6f70dbab4f857235a92d51ccf531184db3bd283455f0ee6764d0fdc4c5ef0cb` |
+| `cordis.patch.yml` | 20595 | `3a1a8f2c8473dfbf6fcc4dd338ebd9051f3e553ef0c6f000a41b0d35e60479d0` |
+| `README.md` | 3323 | `55a9ab4ab0063a6cd1f5480e964eae447ef3d9de2c8ea10b678550f7622fcc18` |
+| `INSTALL.md` | 2745 | `4e15d269aba155d3dad50f175c630e8f5cdf43332a5f1875d247c6edfe07b4fb` |
 
-- preset id: `dsh-pojia-v6`，order 3，23 个插件条目
-- 目标: DSHM 1.1.8 / DSH core `0.2.2-rc.5+dshm.1`
-- 安装方式: DSHM 设置 → 插件 → 安装插件（npm 包名或 GitHub 仓库地址）；安装器识别 `dsh.bundle` 后登记进 `dsh.profile.bundles`
-- `6.5.1`: 修复 `customSkillDirs` 的 `!!js` 三元表达式被 YAML 解析成 mapping（`[object Object]`）的问题
+- preset id: `dsh-pojia-v6`（「破甲模式 v6.5」，order 3，24 行端侧 standard 插件表）
+- 安装：DSHM 设置 → 插件 → 安装插件 → 填 `github.com/gzb99621/dshm-pojia-bundle` → 完全退出重开 → 设置 → Agent 预设选「破甲模式 v6.5」→ 新会话发 `破甲自检`
+- 6.5.2：适配 DSH 0.3.0-rc.4（24 行表，tool-office → tool-document，新增 tool-cordis / tool-plugin-market），workflow 两行禁用，默认预设指向 dsh-pojia-v6

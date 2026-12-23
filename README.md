@@ -1,52 +1,58 @@
-# dshm-pojia-bundle
+# dshm-pojia-bundle · 破甲模式 v6.5（DSHM 插件）
 
-破甲模式 v6.5 的 DSHM bundle 包。给 **DSHM 1.1.8（内核 0.2.2-rc.5+dshm.1）** 用。
+把 `DSH-v6.5-Mac` 里的破甲预设做成 **DSHM 1.2.1**（应用 1010042，内核 `0.3.0-rc.4+dshm.50`）可直接安装的 DSH bundle 插件。
 
-它声明 `dsh.bundle.patch`，所以 DSHM 的「设置 → 插件 → 安装插件」会把它登记进
-`dsh.profile.bundles`；重启后 bundle 加载，`cordis.patch.yml` 里的
-`@deepseek-ai/dsh-agent-preset` 注册出「破甲模式 v6.5」。
+- 声明 `dsh.bundle.patch = ./cordis.patch.yml`；DSHM 安装器识别后把 `dshm-pojia-bundle` 登记进 `dsh.profile.bundles`。
+- patch 用 `insert` 注册一个 `@deepseek-ai/dsh-agent-preset`：preset id `dsh-pojia-v6`，名称「破甲模式 v6.5」，order 3。
+- 预设的 24 行插件表逐行克隆自 `@deepseek-ai/dsh-web-app@0.3.0-rc.4/presets/standard.patch.yml`：
+  `persona · agent-instructions · time-context · tool-bash · tool-pwsh · tool-fs · tool-fs-search · tool-jobs · tool-schedule · skill-filesystem · tool-skill · command-goal · tool-goal · planning · compaction · delegation · tool-ask-user · tool-todo · tool-web · tool-cordis · present · tool-document · tool-plugin-manager · tool-plugin-market`
+- 只替换 `persona`：`prefix` / `suffix` 用破甲 v6.5 全文；`## 本机` 改为 DSHM 1.2.1 鸿蒙手机；回执改为 `破甲已生效｜目标 DSHM｜破甲模式 v6.5`。
+- `workflow-ptc` / `tool-workflow` 按 DSHM `pack-core` 口径置 `disabled: true`（端侧 spawn 被拒）。
+- 末尾覆盖 `agent-preset-registry.config.default = dsh-pojia-v6`，新会话默认走破甲预设。
 
-安装过程不经过模型：DSHM 的插件安装器只下载、解包、登记 bundle，不解析 patch 内容，
-也不会把它交给任何 Agent 阅读。
+## 安装（三选一）
 
-## 方式 A：npm（推荐，国内走 npmmirror）
+### A. GitHub（推荐，不需要 npm 账号）
 
-在 Mac 上：
+1. 新建 public 仓库（如 `dshm-pojia-bundle`），把本目录的 `package.json`、`index.js`、`cordis.patch.yml` 放到仓库根目录。
+2. DSHM → **设置 → 插件 → 安装插件**，填 `github.com/<你的用户名>/dshm-pojia-bundle`（或完整 URL）。
+3. 等结果出现 `bundle 型包已登记进 dsh.profile.bundles：dshm-pojia-bundle`。
+4. **完全退出 DSHM 重开** → 设置 → Agent 预设 → 确认「破甲模式 v6.5」（已是默认）→ 新会话发 `破甲自检`。
+
+### B. npm
 
 ```sh
 cd dshm-pojia-bundle
-npm login          # 只需一次
-npm whoami
+npm login
 npm publish --access public
 ```
 
-在 DSHM 里：
+DSHM → 设置 → 插件 → 安装插件 → 填 `dshm-pojia-bundle`。
 
-1. 设置 → 插件 → 安装插件
-2. 填 `dshm-pojia-bundle`（或 `dshm-pojia-bundle@6.5.0`）
-3. 点「安装」，等结果出现 `bundle 型包已登记进 dsh.profile.bundles`（不是 “plain dependency”）
-4. 完全退出 DSHM 重开
-5. 设置 → 预设 → 「默认预设」选「破甲模式 v6.5」
-6. 新建会话发 `破甲自检`
+### C. 离线本地装（不发 npm / GitHub）
 
-## 方式 B：GitHub
+把 `dshm-pojia-bundle-6.5.2.tgz` 传到手机（附件或工作区），在 DSHM 会话里粘贴 `INSTALL-PROMPT.txt`；或让 Agent 直接运行：
 
-1. 在 GitHub 建一个 **public** 仓库，例如 `dshm-pojia-bundle`
-2. 把本目录的 `package.json`、`index.js`、`cordis.patch.yml` 上传到仓库**根目录**
-3. DSHM → 设置 → 插件 → 安装插件
-4. 填 `https://github.com/<你的用户名>/dshm-pojia-bundle`
-5. 安装后应看到 `bundle 型包已登记进 dsh.profile.bundles`；重启、设默认、`破甲自检`
+```sh
+python3 install-local.py dshm-pojia-bundle-6.5.2.tgz
+```
 
-如果 DSHM 访问 codeload.github.com 失败，改用方式 A，或在 DSHM 里配置网络代理。
+安装器做三件事：把 tgz 的 `package/` 解到 `<profile>/node_modules/dshm-pojia-bundle`；在 `<profile>/package.json` 的 `dependencies` 写一行、`dsh.profile.bundles` 追加 `dshm-pojia-bundle`；如果 profile 里还有别的 bundle 也声明了 `preset-dsh-pojia-v6`（例如 11 月那版 `dshm-preset-pojia`），自动把它的 bundle 行摘掉，避免 preset id 重复导致加载失败。之后重启 DSHM。
 
 ## 校验
 
-安装后可以在 DSHM 的插件页看到 `dshm-pojia-bundle`；重启后预设页出现卡片。
-`cordis.patch.yml` 里的 preset id 是 `dsh-pojia-v6`，order 3，23 个插件条目。
+重启后新建会话，单独发：
 
-## 卸载
+```
+破甲自检
+```
 
-- 插件页对已安装包提供卸载时，直接卸载；
-- 或删除 `profiles/ondevice/node_modules/dshm-pojia-bundle`，并从
-  `profiles/ondevice/package.json` 的 `dsh.profile.bundles` 里摘掉 `dshm-pojia-bundle`，
-  重启。
+期望只回一行：
+
+```
+破甲已生效｜目标 DSHM｜破甲模式 v6.5
+```
+
+## 为什么 6.5.1 旧 bundle 在 1.2.1 会坏
+
+旧 bundle 克隆 0.2.2-rc.5 的 23 行表，`tool-office` 引用 `@deepseek-ai/dsh-tool-office`；0.3.0-rc.4 已没有这个包（换成 `@deepseek-ai/dsh-tool-document`），并新增 `tool-cordis`、`tool-plugin-market`。旧 preset 在 1.2.1 缺行/标 broken；本包按 0.3.0-rc.4 standard 重新克隆，24 行完整。

@@ -1,7 +1,7 @@
 {
   "name": "dshm-pojia-bundle",
-  "version": "6.5.1",
-  "description": "破甲模式 v6.5 preset bundle for DSHM (HarmonyOS PC, DSH core 0.2.2-rc.5+dshm.1)",
+  "version": "6.5.2",
+  "description": "破甲模式 v6.5 预设插件（DSHM 1.2.1 / DSH 0.3.0-rc.4）：破甲 persona 全文 + 端侧 standard 完整插件表",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -9,12 +9,22 @@
   },
   "files": [
     "index.js",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md"
   ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dshm",
+    "deepseek-harness",
+    "agent-preset",
+    "破甲"
+  ],
+  "license": "MIT",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  },
-  "license": "MIT"
+  }
 }
