@@ -6,7 +6,7 @@
 
 1. 在 GitHub 新建 public 仓库 `dshm-pojia-bundle`。
 2. 把本目录 `package.json`、`index.js`、`cordis.patch.yml` 放仓库根目录。
-3. DSHM → 设置 → 插件 → 安装插件 → 填 `github.com/<owner>/dshm-pojia-bundle`。
+3. DSHM → 设置 → 插件 → 安装插件 → 填 `github.com/gzb99621/dshm-pojia-bundle`。
 4. 见到 `bundle 型包已登记进 dsh.profile.bundles：dshm-pojia-bundle` 后，完全退出 DSHM 再开。
 5. 设置 → Agent 预设 → 看到「破甲模式 v6.5」（默认已是它）；新会话发 `破甲自检`。
 

@@ -12,10 +12,12 @@
 
 ## 安装（三选一）
 
+> 本仓库已发布为 DSHM 可直接安装的 GitHub 源：`github.com/gzb99621/dshm-pojia-bundle`（v6.5.2）。
+
 ### A. GitHub（推荐，不需要 npm 账号）
 
 1. 新建 public 仓库（如 `dshm-pojia-bundle`），把本目录的 `package.json`、`index.js`、`cordis.patch.yml` 放到仓库根目录。
-2. DSHM → **设置 → 插件 → 安装插件**，填 `github.com/<你的用户名>/dshm-pojia-bundle`（或完整 URL）。
+2. DSHM → **设置 → 插件 → 安装插件**，填 `github.com/gzb99621/dshm-pojia-bundle`（或完整 URL）。
 3. 等结果出现 `bundle 型包已登记进 dsh.profile.bundles：dshm-pojia-bundle`。
 4. **完全退出 DSHM 重开** → 设置 → Agent 预设 → 确认「破甲模式 v6.5」（已是默认）→ 新会话发 `破甲自检`。
 
